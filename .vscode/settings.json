@@ -1,0 +1,8 @@
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}/backend/env/Scripts/python.exe",
+    "python.analysis.extraPaths": [
+        "${workspaceFolder}/backend/env/Lib/site-packages"
+    ],
+    "python.terminal.activateEnvironment": true,
+    "python-envs.defaultEnvManager": "ms-python.python:system"
+}
