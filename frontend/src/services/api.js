@@ -1,8 +1,8 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: process.env.REACT_APP_API_URL || 'https://civic-issue-reporting-system-39d92.containers.snapdeploy.app',
-  withCredentials: true,
+  baseURL: 'https://civic-issue-reporting-system-39d92.containers.snapdeploy.app',
+  withCredentials: true, 
 });
 
 // Set default Content-Type for JSON requests only
