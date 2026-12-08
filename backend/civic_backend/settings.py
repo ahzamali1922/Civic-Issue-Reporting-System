@@ -1,8 +1,40 @@
+import json
 import os
 import dj_database_url
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+def _environment_list(name, default):
+    value = os.environ.get(name)
+    if value is None or not value.strip():
+        return default
+
+    value = value.strip()
+    if value.startswith("["):
+        try:
+            values = json.loads(value)
+        except json.JSONDecodeError:
+            values = value[1:-1].split(",")
+    else:
+        values = value.split(",")
+
+    if isinstance(values, str):
+        values = values.split(",")
+    if not isinstance(values, list) or not all(
+        isinstance(item, str) for item in values
+    ):
+        raise ValueError(
+            f"{name} must be a comma-separated string or a list of strings"
+        )
+
+    return [
+        item.strip().strip("\"'")
+        for item in values
+        if item.strip().strip("\"'")
+    ]
+
 
 # 1. Fixed SECRET_KEY lookup (env var name first, fallback second)
 SECRET_KEY = os.environ.get(
@@ -12,7 +44,10 @@ SECRET_KEY = os.environ.get(
 
 DEBUG = os.environ.get("DEBUG", "True") == "True"
 
-ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
+ALLOWED_HOSTS = _environment_list(
+    "ALLOWED_HOSTS",
+    ["127.0.0.1", "localhost", "civic-issue-reporting-system-39d92.containers.snapdeploy.app"],
+)
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -108,15 +143,30 @@ REST_FRAMEWORK = {
 }
 
 # 3. Dynamic CORS & CSRF origins via environment variables
-CORS_ALLOWED_ORIGINS = os.environ.get(
-    "CORS_ALLOWED_ORIGINS",
-    "http://localhost:3000,http://127.0.0.1:3000",
-).split(",")
+CORS_ALLOWED_ORIGINS = [
+    origin.rstrip("/")
+    for origin in _environment_list(
+        "CORS_ALLOWED_ORIGINS",
+        [
+            "http://localhost:3000",
+            "http://127.0.0.1:3000",
+            "https://civic-issue-reporting-system-kappa.vercel.app",
+        ],
+    )
+]
 
-CSRF_TRUSTED_ORIGINS = os.environ.get(
-    "CSRF_TRUSTED_ORIGINS",
-    "http://localhost:3000,http://127.0.0.1:3000,http://127.0.0.1:8000",
-).split(",")
+CSRF_TRUSTED_ORIGINS = [
+    origin.rstrip("/")
+    for origin in _environment_list(
+        "CSRF_TRUSTED_ORIGINS",
+        [
+            "http://localhost:3000",
+            "http://127.0.0.1:3000",
+            "http://127.0.0.1:8000",
+            "https://civic-issue-reporting-system-kappa.vercel.app",
+        ],
+    )
+]
 
 CORS_ALLOW_CREDENTIALS = True
 
