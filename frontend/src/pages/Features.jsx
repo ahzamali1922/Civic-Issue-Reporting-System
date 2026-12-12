@@ -114,11 +114,17 @@ const featuresList = [
 
 const Features = () => {
   return (
-    <div className="min-h-screen glass-bg text-slate-100 font-sans">
+    <div className="min-h-screen glass-bg text-slate-100 font-sans overflow-x-hidden">
       <Navbar />
 
-      <main className="max-w-7xl mx-auto px-6 sm:px-8 pt-28 pb-24">
-        <div className="max-w-3xl mb-14">
+      <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
+        <div className="absolute inset-0 bg-grid-overlay" />
+        <div className="absolute -top-24 -left-24 w-[28rem] h-[28rem] rounded-full bg-blue-600/20 blur-[110px] animate-aurora" />
+        <div className="absolute top-20 -right-24 w-[26rem] h-[26rem] rounded-full bg-emerald-500/15 blur-[110px] animate-aurora-alt" />
+      </div>
+
+      <main className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 pt-28 pb-24">
+        <div className="max-w-3xl mb-14 animate-reveal">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-blue-400 mb-3">
             CAPABILITIES
           </p>

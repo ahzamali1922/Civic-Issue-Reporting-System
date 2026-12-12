@@ -22,14 +22,106 @@ body {
 }
 
 .glass-bg {
+  position: relative;
   background-color: #06090f;
   background-image:
-    radial-gradient(ellipse 65% 45% at 15% 0%, rgba(37, 99, 235, 0.18), transparent 65%),
-    radial-gradient(ellipse 55% 40% at 88% 12%, rgba(16, 185, 129, 0.14), transparent 60%),
-    radial-gradient(ellipse 50% 45% at 50% 100%, rgba(30, 64, 175, 0.12), transparent 65%);
+    radial-gradient(ellipse 65% 45% at 15% 0%, rgba(37, 99, 235, 0.2), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 88% 12%, rgba(16, 185, 129, 0.16), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 50% 100%, rgba(30, 64, 175, 0.14), transparent 65%);
+}
+
+.bg-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 15%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 15%, #000 40%, transparent 100%);
+}
+
+@keyframes auroraFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.06);
+    opacity: 0.7;
+  }
+}
+
+@keyframes auroraFloatAlt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(-22px, 16px, 0) scale(1.08);
+    opacity: 0.6;
+  }
+}
+
+@keyframes revealUp {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.animate-aurora {
+  animation: auroraFloat 12s ease-in-out infinite;
+}
+
+.animate-aurora-alt {
+  animation: auroraFloatAlt 15s ease-in-out infinite;
+}
+
+.animate-reveal {
+  animation: revealUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-reveal-delay-1 {
+  animation: revealUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.animate-reveal-delay-2 {
+  animation: revealUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.pulse-dot {
+  position: relative;
+}
+
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: inherit;
+  animation: pulseRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
 }
 
 .glass-panel {
+  position: relative;
   background: rgba(13, 20, 32, 0.64);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
@@ -37,41 +129,92 @@ body {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 20px 44px -24px rgba(0, 0, 0, 0.75);
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.glass-panel:hover {
+  border-color: rgba(59, 130, 246, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 24px 50px -22px rgba(37, 99, 235, 0.28);
 }
 
 .glass-card {
+  position: relative;
+  overflow: hidden;
   background: rgba(15, 23, 38, 0.58);
   backdrop-filter: blur(16px) saturate(135%);
   -webkit-backdrop-filter: blur(16px) saturate(135%);
   border: 1px solid rgba(255, 255, 255, 0.09);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    border-color 200ms ease,
-    background-color 200ms ease,
-    box-shadow 200ms ease;
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    480px circle at 20% 0%,
+    rgba(59, 130, 246, 0.14),
+    rgba(16, 185, 129, 0.08) 40%,
+    transparent 75%
+  );
+  opacity: 0;
+  transition: opacity 240ms ease;
+  pointer-events: none;
+}
+
+.glass-card:hover::before {
+  opacity: 1;
 }
 
 .glass-card:hover {
-  transform: translateY(-2px);
-  background: rgba(18, 28, 46, 0.72);
-  border-color: rgba(59, 130, 246, 0.42);
+  transform: translateY(-3px);
+  background: rgba(18, 28, 46, 0.74);
+  border-color: rgba(59, 130, 246, 0.45);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 18px 36px -18px rgba(16, 185, 129, 0.22);
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 20px 38px -18px rgba(16, 185, 129, 0.28);
 }
 
 .btn-blue-primary {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(135deg, #2563eb 0%, #059669 100%);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: 0 10px 26px -10px rgba(37, 99, 235, 0.55);
   transition: transform 150ms ease, filter 160ms ease, box-shadow 160ms ease;
+}
+
+.btn-blue-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.24),
+    transparent
+  );
+  transition: left 450ms ease;
+}
+
+.btn-blue-primary:hover::after {
+  left: 140%;
 }
 
 .btn-blue-primary:hover {
   filter: brightness(1.08);
   transform: translateY(-1px);
-  box-shadow: 0 14px 30px -10px rgba(16, 185, 129, 0.45);
+  box-shadow: 0 14px 32px -10px rgba(16, 185, 129, 0.5);
 }
 
 .btn-blue-primary:active {
@@ -89,7 +232,7 @@ body {
 
 .btn-glass-secondary:hover {
   background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(59, 130, 246, 0.45);
+  border-color: rgba(59, 130, 246, 0.48);
   transform: translateY(-1px);
 }
 

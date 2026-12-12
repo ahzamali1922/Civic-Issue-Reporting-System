@@ -5,16 +5,23 @@ import Navbar from '../components/ui/Navbar';
 
 const Home = () => {
   return (
-    <div className="min-h-screen glass-bg text-slate-100 font-sans">
+    <div className="min-h-screen glass-bg text-slate-100 font-sans overflow-x-hidden">
       <Navbar />
 
+      {/* Subtle Ambient Aurora & Architectural Grid */}
+      <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
+        <div className="absolute inset-0 bg-grid-overlay" />
+        <div className="absolute -top-24 -left-24 w-[28rem] h-[28rem] rounded-full bg-blue-600/20 blur-[110px] animate-aurora" />
+        <div className="absolute top-20 -right-24 w-[26rem] h-[26rem] rounded-full bg-emerald-500/15 blur-[110px] animate-aurora-alt" />
+      </div>
+
       {/* Screen 1: Hero */}
-      <main className="max-w-7xl mx-auto px-6 sm:px-8 pt-28 pb-20 lg:pt-32 lg:pb-24">
+      <main className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 pt-28 pb-20 lg:pt-32 lg:pb-24">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Left column */}
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 animate-reveal">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-6">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+              <span className="w-2 h-2 rounded-full bg-emerald-400 pulse-dot" />
               <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-blue-300">
                 CIVORA · MUNICIPAL TRIAGE
               </span>
@@ -63,13 +70,13 @@ const Home = () => {
           </div>
 
           {/* Right column: Glass-framed city photo + live triage UI */}
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 animate-reveal-delay-1">
             <div className="glass-panel rounded-2xl overflow-hidden">
               <div className="group overflow-hidden bg-slate-900">
                 <img
                   src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1200&q=80"
                   alt="Urban street intersection"
-                  className="w-full h-[300px] sm:h-[340px] object-cover opacity-90 transition-transform duration-300 group-hover:scale-[1.03]"
+                  className="w-full h-[300px] sm:h-[340px] object-cover opacity-90 transition-transform duration-500 group-hover:scale-[1.03]"
                 />
               </div>
 
@@ -78,7 +85,7 @@ const Home = () => {
                 <div className="flex items-center justify-between gap-4 mb-4">
                   <span className="font-mono text-xs text-slate-400">REPORT #CV-2048</span>
                   <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-md">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot" />
                     DISPATCHED
                   </span>
                 </div>
@@ -104,7 +111,7 @@ const Home = () => {
       </main>
 
       {/* Screen 2: Access Your Portal */}
-      <section className="border-t border-white/10 bg-[#070c14]/70 backdrop-blur-md py-20">
+      <section className="relative z-10 border-t border-white/10 bg-[#070c14]/70 backdrop-blur-md py-20">
         <div className="max-w-7xl mx-auto px-6 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
             <div>
@@ -206,7 +213,7 @@ const Home = () => {
         </div>
       </section>
 
-      <footer className="border-t border-white/10 bg-[#05080d] py-8">
+      <footer className="relative z-10 border-t border-white/10 bg-[#05080d] py-8">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div className="flex items-center gap-2">
             <MapPin size={14} className="text-emerald-400" />
