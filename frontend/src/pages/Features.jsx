@@ -1,4 +1,3 @@
-// src/pages/Features.jsx
 import React from 'react';
 import Navbar from '../components/ui/Navbar';
 import { Camera, Cpu, ShieldCheck, AlertTriangle, LayoutDashboard, Activity, Map } from 'lucide-react';
@@ -6,148 +5,165 @@ import { Camera, Cpu, ShieldCheck, AlertTriangle, LayoutDashboard, Activity, Map
 const featuresList = [
   {
     id: 1,
-    title: "Easy Issue Reporting",
-    icon: <Camera className="w-8 h-8 text-purple-600" />,
-    description: "Users can quickly report civic issues such as potholes, garbage, drainage problems, water leakage, and faulty streetlights.",
-    pointsTitle: "Key capabilities:",
+    code: '01',
+    title: 'Easy Issue Reporting',
+    icon: <Camera className="w-5 h-5 text-frost-accent" />,
+    description:
+      'Citizens can report potholes, garbage dumps, drainage blockages, water leaks, and faulty streetlights in seconds.',
+    pointsTitle: 'Capabilities',
     points: [
-      "Upload issue photos",
-      "Add a short description",
-      "Automatically capture or select location on map",
-      "Submit complaints in seconds"
+      'Upload issue photos directly from desktop or mobile',
+      'Add a short description',
+      'Capture or pin exact coordinates on the map',
+      'Submit reports without multi-page forms',
     ],
-    summary: "This makes it easy for citizens to participate in improving their city."
+    summary: 'Built for fast field reporting by any resident.',
   },
   {
     id: 2,
-    title: "AI-Powered Issue Classification",
-    icon: <Cpu className="w-8 h-8 text-purple-600" />,
-    description: "The system automatically identifies the type of civic issue using Machine Learning.",
-    pointsTitle: "Technologies & Categories:",
+    code: '02',
+    title: 'AI-Powered Classification',
+    icon: <Cpu className="w-5 h-5 text-frost-accent" />,
+    description:
+      'Automatically identifies the issue category using a hybrid image and text Machine Learning pipeline.',
+    pointsTitle: 'Model Stack',
     points: [
-      "MobileNetV2 CNN for image classification",
-      "TF-IDF + Logistic Regression for text analysis",
-      "Hybrid prediction combining both image and text results",
-      "Detects: Potholes, Garbage, Water leakage, Drainage, Streetlights"
+      'MobileNetV2 CNN for image classification',
+      'TF-IDF + Logistic Regression for text analysis',
+      'Weighted fusion of image and text confidence',
+      'Detects Potholes, Garbage, Water Leakage, Drainage, Streetlights',
     ],
-    summary: "This reduces manual work for administrators."
+    summary: 'Eliminates manual triage for incoming reports.',
   },
   {
     id: 3,
-    title: "Smart Duplicate Detection",
-    icon: <ShieldCheck className="w-8 h-8 text-purple-600" />,
-    description: "The platform prevents duplicate reports using image similarity and location matching.",
-    pointsTitle: "How it works:",
+    code: '03',
+    title: 'Smart Duplicate Detection',
+    icon: <ShieldCheck className="w-5 h-5 text-frost-accent" />,
+    description:
+      'Prevents duplicate tickets by comparing visual similarity and geographic proximity against open reports.',
+    pointsTitle: 'How It Works',
     points: [
-      "Uploaded image compared with existing issue images",
-      "Location proximity checked using geolocation data",
-      "If the issue already exists, users are prompted to upvote the existing report"
+      'Compares uploaded photos against existing issues',
+      'Checks geolocation radius around the reported pin',
+      'Prompts residents to upvote existing nearby reports',
     ],
-    summary: "This helps maintain a clean and efficient database."
+    summary: 'Keeps municipal queues clean and consolidated.',
   },
   {
     id: 4,
-    title: "AI-Based Priority Assessment",
-    icon: <AlertTriangle className="w-8 h-8 text-purple-600" />,
-    description: "The system automatically assigns priority to issues.",
-    pointsTitle: "Priority factors include:",
+    code: '04',
+    title: 'AI Priority Assessment',
+    icon: <AlertTriangle className="w-5 h-5 text-frost-accent" />,
+    description:
+      'Assigns urgency scores automatically based on issue category, severity, and public safety impact.',
+    pointsTitle: 'Scoring Factors',
     points: [
-      "Type of issue & Severity level",
-      "Location impact & Public safety risk",
-      "Examples: Water leakage/Drainage (High), Garbage (Medium)"
+      'Category risk & visual severity',
+      'Location context & public safety exposure',
+      'Water leakage & drainage prioritized above routine upkeep',
     ],
-    summary: "This ensures urgent problems are resolved faster."
+    summary: 'Ensures critical hazards surface first.',
   },
   {
     id: 5,
-    title: "Admin Issue Management Dashboard",
-    icon: <LayoutDashboard className="w-8 h-8 text-purple-600" />,
-    description: "Authorities can efficiently manage reported issues through an admin dashboard.",
-    pointsTitle: "Admin capabilities:",
+    code: '05',
+    title: 'Authority Management Panel',
+    icon: <LayoutDashboard className="w-5 h-5 text-frost-accent" />,
+    description:
+      'A dedicated workspace for municipal administrators to filter, assign, and resolve civic tickets.',
+    pointsTitle: 'Admin Tools',
     points: [
-      "View all reported issues",
-      "Assign issues to departments",
-      "Update issue status & Track progress of complaints",
-      "Monitor issue statistics"
+      'Inspect all active and historical reports',
+      'Assign tickets to responsible departments',
+      'Update resolution stages & monitor metrics',
     ],
-    summary: "This helps authorities manage civic problems systematically."
+    summary: 'Structured dispatch across city departments.',
   },
   {
     id: 6,
-    title: "Real-Time Issue Status Updates",
-    icon: <Activity className="w-8 h-8 text-purple-600" />,
-    description: "Users receive live updates about their reported issues using WebSocket communication.",
-    pointsTitle: "Possible status updates:",
+    code: '06',
+    title: 'Live Status Tracking',
+    icon: <Activity className="w-5 h-5 text-frost-accent" />,
+    description:
+      'Every report moves through clear, auditable resolution stages from submission to completion.',
+    pointsTitle: 'Status Lifecycle',
     points: [
-      "Submitted",
-      "Under Review",
-      "Assigned to Authority",
-      "In Progress",
-      "Resolved"
+      'Submitted & Under Review',
+      'Assigned to Authority',
+      'In Progress & Resolved',
     ],
-    summary: "Keeps citizens informed at every step of the resolution."
+    summary: 'Keeps citizens informed at every step.',
   },
   {
     id: 7,
-    title: "Transparent Civic Issue Tracking",
-    icon: <Map className="w-8 h-8 text-purple-600" />,
-    description: "Users can track all civic issues in their area.",
-    pointsTitle: "Benefits:",
+    code: '07',
+    title: 'Transparent Issue Map',
+    icon: <Map className="w-5 h-5 text-frost-accent" />,
+    description:
+      'Interactive map view of reported issues across neighborhoods so anyone can inspect local progress.',
+    pointsTitle: 'Benefits',
     points: [
-      "Promotes transparency in governance",
-      "Encourages citizen participation",
-      "Helps authorities identify high-problem zones"
+      'Public visibility into neighborhood maintenance',
+      'Community upvoting on high-impact issues',
+      'Clearer hotspot identification for planners',
     ],
-    summary: "Creates a collaborative environment between citizens and government."
-  }
+    summary: 'Shared visibility between residents and authorities.',
+  },
 ];
 
 const Features = () => {
   return (
-    <div className="min-h-screen bg-slate-50 font-sans">
+    <div className="min-h-screen bg-frost-bg text-frost-ink font-sans">
       <Navbar />
-      
-      {/* Background Ambience matches your Home component */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
-      </div>
 
-      <main className="max-w-7xl mx-auto px-6 pt-32 pb-20">
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight mb-4">
-            Powerful Features for a <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-blue-500">Smarter City</span>
+      <main className="max-w-7xl mx-auto px-6 sm:px-8 pt-28 pb-24">
+        <div className="max-w-3xl mb-14">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-frost-accent mb-3">
+            CAPABILITIES
+          </p>
+          <h1 className="text-4xl sm:text-5xl font-bold text-frost-ink tracking-tight leading-[1.08] mb-4">
+            Built for fast reporting and structured municipal dispatch.
           </h1>
-          <p className="text-xl text-gray-500 max-w-2xl mx-auto">
-            Everything you need to report, track, and resolve civic issues efficiently and transparently.
+          <p className="text-lg text-frost-muted leading-relaxed">
+            Everything needed to capture, classify, deduplicate, and resolve neighborhood
+            infrastructure issues.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {featuresList.map((feature) => (
-            <div 
-              key={feature.id} 
-              className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full"
+            <div
+              key={feature.id}
+              className="ts-card rounded-2xl p-7 flex flex-col h-full"
             >
-              <div className="bg-purple-50 w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
-                {feature.icon}
+              <div className="flex items-center justify-between mb-6">
+                <div className="w-10 h-10 rounded-xl bg-frost-surface flex items-center justify-center">
+                  {feature.icon}
+                </div>
+                <span className="font-mono text-xs text-frost-muted">{feature.code}</span>
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">{feature.title}</h3>
-              <p className="text-gray-600 mb-6 flex-grow">{feature.description}</p>
-              
-              <div className="bg-gray-50 rounded-xl p-5 mb-6">
-                <h4 className="text-sm font-semibold text-gray-900 mb-3">{feature.pointsTitle}</h4>
-                <ul className="space-y-2">
+
+              <h3 className="text-lg font-bold text-frost-ink mb-2">{feature.title}</h3>
+              <p className="text-sm text-frost-muted leading-relaxed mb-5 flex-grow">
+                {feature.description}
+              </p>
+
+              <div className="bg-frost-bg border border-frost-border rounded-xl p-4 mb-5">
+                <h4 className="font-mono text-[11px] uppercase tracking-wider text-frost-muted mb-2.5">
+                  {feature.pointsTitle}
+                </h4>
+                <ul className="space-y-1.5">
                   {feature.points.map((point, index) => (
-                    <li key={index} className="text-sm text-gray-600 flex items-start">
-                      <span className="text-purple-500 mr-2">•</span>
-                      {point}
+                    <li key={index} className="text-xs text-frost-ink flex items-start gap-2">
+                      <span className="text-frost-accent font-bold">·</span>
+                      <span>{point}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-              
-              <p className="text-sm font-medium text-purple-700 italic border-t border-gray-100 pt-4 mt-auto">
+
+              <p className="text-xs font-medium text-frost-accent border-t border-frost-border pt-3.5 mt-auto">
                 {feature.summary}
               </p>
             </div>

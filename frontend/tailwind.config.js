@@ -5,6 +5,20 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['"Instrument Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+      },
+      colors: {
+        frost: {
+          bg: '#f7f9fa',
+          surface: '#ecf0f2',
+          ink: '#1f3038',
+          muted: '#5d6b72',
+          accent: '#0d7480',
+          border: '#d7e0e4',
+        },
+      },
       animation: {
         blob: "blob 7s infinite",
         'fade-in-up': 'fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',

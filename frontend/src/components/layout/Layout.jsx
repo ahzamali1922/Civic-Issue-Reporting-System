@@ -6,13 +6,13 @@ import { useAuth } from '../../context/AuthContext'; // Import the Auth hook!
 const NavItem = ({ to, icon: Icon, label, active }) => (
   <Link
     to={to}
-    className={`flex items-center gap-2 px-3 py-2 rounded-md transition-colors text-sm font-medium ${
+    className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors text-sm font-medium ${
       active 
-        ? 'bg-indigo-50 text-indigo-700' 
-        : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+        ? 'bg-frost-surface text-frost-accent font-semibold' 
+        : 'text-frost-muted hover:bg-frost-bg hover:text-frost-ink'
     }`}
   >
-    <Icon size={18} />
+    <Icon size={17} />
     <span>{label}</span>
   </Link>
 );
@@ -36,21 +36,21 @@ const Layout = () => {
   if (!user) return null;
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-frost-bg text-frost-ink font-sans">
       {/* Top Navigation Bar */}
-      <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
+      <header className="bg-white border-b border-frost-border sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-16">
             
             {/* Logo and Nav Links */}
             <div className="flex items-center gap-8">
               <Link to="/dashboard" className="flex items-center gap-2.5">
-                <div className="bg-indigo-600 p-1.5 rounded-lg shadow-sm">
-                  <FileText className="text-white" size={20} />
+                <div className="bg-frost-accent p-1.5 rounded-lg">
+                  <FileText className="text-white" size={18} />
                 </div>
                 <div className="flex flex-col leading-tight">
-                  <span className="text-xl font-bold text-gray-900 tracking-tight">Civora</span>
-                  <span className="text-[11px] font-medium text-gray-500">(Developed by Ahzam)</span>
+                  <span className="text-lg font-bold text-frost-ink tracking-tight">Civora</span>
+                  <span className="text-[11px] font-medium text-frost-muted">(Developed by Ahzam)</span>
                 </div>
               </Link>
 
