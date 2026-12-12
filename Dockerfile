@@ -19,4 +19,4 @@ COPY backend/ .
 RUN python manage.py collectstatic --noinput
 
 # Run migrations and start Gunicorn on SnapDeploy's assigned PORT
-CMD sh -c "python manage.py migrate && gunicorn civic_backend.wsgi:application --bind 0.0.0.0:${PORT:-8000}"
+CMD sh -c "python manage.py migrate && gunicorn civic_backend.wsgi:application --bind 0.0.0.0:${PORT:-8000} --timeout 120 --workers 1"
