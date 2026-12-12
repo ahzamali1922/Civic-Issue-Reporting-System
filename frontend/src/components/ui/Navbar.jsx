@@ -22,20 +22,22 @@ const Navbar = () => {
     <header
       className={`fixed top-0 w-full z-50 transition-all duration-200 ${
         scrolled
-          ? 'bg-white/95 backdrop-blur-md border-b border-frost-border py-3'
-          : 'bg-frost-bg/90 backdrop-blur-sm border-b border-frost-border/60 py-4'
+          ? 'bg-[#06090f]/80 backdrop-blur-xl border-b border-white/10 py-3 shadow-lg shadow-black/40'
+          : 'bg-[#06090f]/55 backdrop-blur-md border-b border-white/5 py-4'
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2.5 group">
-          <img
-            src={logo}
-            alt="Civora Logo"
-            className="h-9 w-auto transition-transform duration-200 group-hover:scale-[1.03]"
-          />
+          <div className="p-1 rounded-xl bg-white/5 border border-white/10">
+            <img
+              src={logo}
+              alt="Civora Logo"
+              className="h-8 w-auto transition-transform duration-200 group-hover:scale-[1.03]"
+            />
+          </div>
           <div className="flex flex-col leading-tight">
-            <span className="text-lg font-bold text-frost-ink tracking-tight">Civora</span>
-            <span className="text-[11px] font-medium text-frost-muted">(Developed by Ahzam)</span>
+            <span className="text-lg font-bold text-white tracking-tight">Civora</span>
+            <span className="text-[11px] font-medium text-slate-400">(Developed by Ahzam)</span>
           </div>
         </Link>
 
@@ -47,12 +49,12 @@ const Navbar = () => {
                 key={item.to}
                 to={item.to}
                 className={`relative py-1 transition-colors ${
-                  active ? 'text-frost-accent font-semibold' : 'text-frost-muted hover:text-frost-ink'
+                  active ? 'text-emerald-400 font-semibold' : 'text-slate-300 hover:text-white'
                 }`}
               >
                 {item.label}
                 <span
-                  className={`absolute left-0 -bottom-0.5 h-0.5 bg-frost-accent transition-all duration-200 ${
+                  className={`absolute left-0 -bottom-0.5 h-0.5 bg-gradient-to-r from-blue-500 to-emerald-400 transition-all duration-200 ${
                     active ? 'w-full' : 'w-0'
                   }`}
                 />
@@ -64,13 +66,13 @@ const Navbar = () => {
         <div className="flex items-center gap-3">
           <Link
             to="/login"
-            className="hidden sm:inline-flex text-sm font-medium text-frost-ink hover:text-frost-accent px-3 py-2 transition-colors"
+            className="hidden sm:inline-flex text-sm font-medium text-slate-300 hover:text-white px-3 py-2 transition-colors"
           >
             Sign in
           </Link>
           <Link
             to="/signup"
-            className="ts-btn-primary text-sm font-semibold px-4 py-2 rounded-lg"
+            className="btn-blue-primary text-sm font-semibold px-4 py-2 rounded-lg"
           >
             Get started
           </Link>

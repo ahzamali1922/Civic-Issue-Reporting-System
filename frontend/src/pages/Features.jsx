@@ -7,7 +7,7 @@ const featuresList = [
     id: 1,
     code: '01',
     title: 'Easy Issue Reporting',
-    icon: <Camera className="w-5 h-5 text-frost-accent" />,
+    icon: <Camera className="w-5 h-5 text-blue-400" />,
     description:
       'Citizens can report potholes, garbage dumps, drainage blockages, water leaks, and faulty streetlights in seconds.',
     pointsTitle: 'Capabilities',
@@ -23,7 +23,7 @@ const featuresList = [
     id: 2,
     code: '02',
     title: 'AI-Powered Classification',
-    icon: <Cpu className="w-5 h-5 text-frost-accent" />,
+    icon: <Cpu className="w-5 h-5 text-emerald-400" />,
     description:
       'Automatically identifies the issue category using a hybrid image and text Machine Learning pipeline.',
     pointsTitle: 'Model Stack',
@@ -39,7 +39,7 @@ const featuresList = [
     id: 3,
     code: '03',
     title: 'Smart Duplicate Detection',
-    icon: <ShieldCheck className="w-5 h-5 text-frost-accent" />,
+    icon: <ShieldCheck className="w-5 h-5 text-blue-400" />,
     description:
       'Prevents duplicate tickets by comparing visual similarity and geographic proximity against open reports.',
     pointsTitle: 'How It Works',
@@ -54,7 +54,7 @@ const featuresList = [
     id: 4,
     code: '04',
     title: 'AI Priority Assessment',
-    icon: <AlertTriangle className="w-5 h-5 text-frost-accent" />,
+    icon: <AlertTriangle className="w-5 h-5 text-emerald-400" />,
     description:
       'Assigns urgency scores automatically based on issue category, severity, and public safety impact.',
     pointsTitle: 'Scoring Factors',
@@ -69,7 +69,7 @@ const featuresList = [
     id: 5,
     code: '05',
     title: 'Authority Management Panel',
-    icon: <LayoutDashboard className="w-5 h-5 text-frost-accent" />,
+    icon: <LayoutDashboard className="w-5 h-5 text-blue-400" />,
     description:
       'A dedicated workspace for municipal administrators to filter, assign, and resolve civic tickets.',
     pointsTitle: 'Admin Tools',
@@ -84,7 +84,7 @@ const featuresList = [
     id: 6,
     code: '06',
     title: 'Live Status Tracking',
-    icon: <Activity className="w-5 h-5 text-frost-accent" />,
+    icon: <Activity className="w-5 h-5 text-emerald-400" />,
     description:
       'Every report moves through clear, auditable resolution stages from submission to completion.',
     pointsTitle: 'Status Lifecycle',
@@ -99,7 +99,7 @@ const featuresList = [
     id: 7,
     code: '07',
     title: 'Transparent Issue Map',
-    icon: <Map className="w-5 h-5 text-frost-accent" />,
+    icon: <Map className="w-5 h-5 text-blue-400" />,
     description:
       'Interactive map view of reported issues across neighborhoods so anyone can inspect local progress.',
     pointsTitle: 'Benefits',
@@ -114,18 +114,18 @@ const featuresList = [
 
 const Features = () => {
   return (
-    <div className="min-h-screen bg-frost-bg text-frost-ink font-sans">
+    <div className="min-h-screen glass-bg text-slate-100 font-sans">
       <Navbar />
 
       <main className="max-w-7xl mx-auto px-6 sm:px-8 pt-28 pb-24">
         <div className="max-w-3xl mb-14">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-frost-accent mb-3">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-blue-400 mb-3">
             CAPABILITIES
           </p>
-          <h1 className="text-4xl sm:text-5xl font-bold text-frost-ink tracking-tight leading-[1.08] mb-4">
+          <h1 className="text-4xl sm:text-5xl font-bold text-white tracking-tight leading-[1.08] mb-4">
             Built for fast reporting and structured municipal dispatch.
           </h1>
-          <p className="text-lg text-frost-muted leading-relaxed">
+          <p className="text-lg text-slate-300 leading-relaxed">
             Everything needed to capture, classify, deduplicate, and resolve neighborhood
             infrastructure issues.
           </p>
@@ -135,35 +135,35 @@ const Features = () => {
           {featuresList.map((feature) => (
             <div
               key={feature.id}
-              className="ts-card rounded-2xl p-7 flex flex-col h-full"
+              className="glass-card rounded-2xl p-7 flex flex-col h-full"
             >
               <div className="flex items-center justify-between mb-6">
-                <div className="w-10 h-10 rounded-xl bg-frost-surface flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center">
                   {feature.icon}
                 </div>
-                <span className="font-mono text-xs text-frost-muted">{feature.code}</span>
+                <span className="font-mono text-xs text-slate-400">{feature.code}</span>
               </div>
 
-              <h3 className="text-lg font-bold text-frost-ink mb-2">{feature.title}</h3>
-              <p className="text-sm text-frost-muted leading-relaxed mb-5 flex-grow">
+              <h3 className="text-lg font-bold text-white mb-2">{feature.title}</h3>
+              <p className="text-sm text-slate-300 leading-relaxed mb-5 flex-grow">
                 {feature.description}
               </p>
 
-              <div className="bg-frost-bg border border-frost-border rounded-xl p-4 mb-5">
-                <h4 className="font-mono text-[11px] uppercase tracking-wider text-frost-muted mb-2.5">
+              <div className="bg-black/30 border border-white/10 rounded-xl p-4 mb-5">
+                <h4 className="font-mono text-[11px] uppercase tracking-wider text-slate-400 mb-2.5">
                   {feature.pointsTitle}
                 </h4>
                 <ul className="space-y-1.5">
                   {feature.points.map((point, index) => (
-                    <li key={index} className="text-xs text-frost-ink flex items-start gap-2">
-                      <span className="text-frost-accent font-bold">·</span>
+                    <li key={index} className="text-xs text-slate-200 flex items-start gap-2">
+                      <span className="text-emerald-400 font-bold">·</span>
                       <span>{point}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <p className="text-xs font-medium text-frost-accent border-t border-frost-border pt-3.5 mt-auto">
+              <p className="text-xs font-medium text-emerald-400 border-t border-white/10 pt-3.5 mt-auto">
                 {feature.summary}
               </p>
             </div>

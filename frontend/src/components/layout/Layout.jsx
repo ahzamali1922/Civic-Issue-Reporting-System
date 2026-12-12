@@ -8,8 +8,8 @@ const NavItem = ({ to, icon: Icon, label, active }) => (
     to={to}
     className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors text-sm font-medium ${
       active 
-        ? 'bg-frost-surface text-frost-accent font-semibold' 
-        : 'text-frost-muted hover:bg-frost-bg hover:text-frost-ink'
+        ? 'bg-blue-500/15 text-emerald-400 border border-blue-500/30 font-semibold' 
+        : 'text-slate-300 hover:bg-white/5 hover:text-white'
     }`}
   >
     <Icon size={17} />
@@ -36,21 +36,21 @@ const Layout = () => {
   if (!user) return null;
 
   return (
-    <div className="min-h-screen bg-frost-bg text-frost-ink font-sans">
+    <div className="min-h-screen glass-bg text-slate-100 font-sans">
       {/* Top Navigation Bar */}
-      <header className="bg-white border-b border-frost-border sticky top-0 z-50">
+      <header className="bg-[#06090f]/80 backdrop-blur-xl border-b border-white/10 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-16">
             
             {/* Logo and Nav Links */}
             <div className="flex items-center gap-8">
               <Link to="/dashboard" className="flex items-center gap-2.5">
-                <div className="bg-frost-accent p-1.5 rounded-lg">
+                <div className="bg-gradient-to-br from-blue-600 to-emerald-600 p-1.5 rounded-lg border border-white/15">
                   <FileText className="text-white" size={18} />
                 </div>
                 <div className="flex flex-col leading-tight">
-                  <span className="text-lg font-bold text-frost-ink tracking-tight">Civora</span>
-                  <span className="text-[11px] font-medium text-frost-muted">(Developed by Ahzam)</span>
+                  <span className="text-lg font-bold text-white tracking-tight">Civora</span>
+                  <span className="text-[11px] font-medium text-slate-400">(Developed by Ahzam)</span>
                 </div>
               </Link>
 
@@ -77,19 +77,19 @@ const Layout = () => {
 
             {/* User Profile & Logout */}
             <div className="flex items-center gap-4">
-              <div className="flex items-center gap-3 pl-4 border-l border-gray-200">
-                <div className="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-700 font-bold text-sm uppercase">
+              <div className="flex items-center gap-3 pl-4 border-l border-white/10">
+                <div className="w-8 h-8 bg-blue-500/20 border border-blue-500/30 rounded-full flex items-center justify-center text-blue-300 font-bold text-sm uppercase">
                   {/* Grabs the first letter of the real username */}
                   {user.username ? user.username.charAt(0) : '?'}
                 </div>
-                <span className="text-sm font-medium text-gray-700 hidden sm:block">
+                <span className="text-sm font-medium text-slate-200 hidden sm:block">
                   {user.username}
                 </span>
               </div>
               
               <button 
                 onClick={handleLogout}
-                className="text-gray-400 hover:text-red-600 p-2 rounded-md hover:bg-red-50 transition-colors"
+                className="text-slate-400 hover:text-red-400 p-2 rounded-md hover:bg-red-500/10 transition-colors"
                 title="Logout"
               >
                 <LogOut size={20} />

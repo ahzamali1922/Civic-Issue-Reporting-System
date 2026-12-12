@@ -10,13 +10,14 @@ module.exports = {
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
-        frost: {
-          bg: '#f7f9fa',
-          surface: '#ecf0f2',
-          ink: '#1f3038',
-          muted: '#5d6b72',
-          accent: '#0d7480',
-          border: '#d7e0e4',
+        obsidian: {
+          bg: '#06090f',
+          surface: '#0d1420',
+          ink: '#f8fafc',
+          muted: '#94a3b8',
+          blue: '#3b82f6',
+          green: '#10b981',
+          border: 'rgba(255, 255, 255, 0.1)',
         },
       },
       animation: {
