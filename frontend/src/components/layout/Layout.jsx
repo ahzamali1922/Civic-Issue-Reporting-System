@@ -44,11 +44,14 @@ const Layout = () => {
             
             {/* Logo and Nav Links */}
             <div className="flex items-center gap-8">
-              <Link to="/dashboard" className="flex items-center gap-2">
+              <Link to="/dashboard" className="flex items-center gap-2.5">
                 <div className="bg-indigo-600 p-1.5 rounded-lg shadow-sm">
                   <FileText className="text-white" size={20} />
                 </div>
-                <span className="text-xl font-bold text-gray-900 tracking-tight">CivicTrack</span>
+                <div className="flex flex-col leading-tight">
+                  <span className="text-xl font-bold text-gray-900 tracking-tight">Civora</span>
+                  <span className="text-[11px] font-medium text-gray-500">(Developed by Ahzam)</span>
+                </div>
               </Link>
 
               <nav className="hidden md:flex items-center gap-1">

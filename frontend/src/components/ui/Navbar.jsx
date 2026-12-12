@@ -19,12 +19,16 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-8 flex items-center justify-between">
         
         {/* Logo Section */}
-        <Link to="/" className="flex items-center gap-2 group">
+        <Link to="/" className="flex items-center gap-2.5 group">
           <img 
             src={logo} 
-            alt="Civic Reporter Logo" 
+            alt="Civora Logo" 
             className="h-10 w-auto group-hover:scale-105 transition-transform duration-300" 
           />
+          <div className="flex flex-col leading-tight">
+            <span className="text-lg font-bold text-gray-900 tracking-tight">Civora</span>
+            <span className="text-[11px] font-medium text-gray-500">(Developed by Ahzam)</span>
+          </div>
         </Link>
         
         {/* Navigation Links */}
